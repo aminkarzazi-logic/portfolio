@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crie seu primeiro agente de IA com Java: guia de A a Z</title>
+<meta name="description" content="Guia em português simples: do zero até o primeiro agente de IA funcionando em Java, com as ferramentas de cada etapa e links oficiais.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#14233b;--mut:#566780;--line:#d9e0ec;--acc:#1f4fd1;--accbg:#e8eefe;--ok:#0b7d70;--code:#0f1b2d;--codeink:#e6edf7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1522;--card:#151f31;--ink:#e8edf5;--mut:#9eb0c8;--line:#26344c;--acc:#8aa9ff;--accbg:#1c2b4b;--ok:#4fd1bd;--code:#0a111d;--codeink:#e6edf7}}
+:root[data-theme="dark"]{--bg:#0e1522;--card:#151f31;--ink:#e8edf5;--mut:#9eb0c8;--line:#26344c;--acc:#8aa9ff;--accbg:#1c2b4b;--ok:#4fd1bd;--code:#0a111d;--codeink:#e6edf7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.6rem}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 max(1rem,env(safe-area-inset-right)) 3rem max(1rem,env(safe-area-inset-left))}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:46rem;margin:0 auto}
+header.hero{padding:clamp(2rem,7vw,4rem) 0 1.5rem}
+h1,h2{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1}
+.sub{color:var(--mut);margin-top:.9rem;font-size:1.15rem;max-width:36rem}
+.fatos{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem;list-style:none}
+.fatos li{background:var(--card);border:1px solid var(--line);border-radius:2rem;padding:.25rem .9rem;font-size:.95rem}
+nav.indice{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(1rem,env(safe-area-inset-left)));padding:.55rem max(1rem,env(safe-area-inset-left))}
+.indice-in{max-width:46rem;margin:0 auto}
+.barra{height:.4rem;background:var(--line);border-radius:1rem;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.prog{font-size:.88rem;color:var(--mut);margin:.3rem 0 .4rem}
+.chips{display:flex;gap:.35rem;overflow-x:auto;padding-bottom:.2rem}
+.chips a{flex:none;text-decoration:none;font-size:.85rem;font-weight:600;border:1px solid var(--line);border-radius:.5rem;padding:.15rem .6rem;color:var(--ink);background:var(--card)}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+section.etapa{display:grid;grid-template-columns:3rem 1fr;gap:0 1rem;padding:2.2rem 0;border-bottom:1px solid var(--line)}
+.n{font:600 2.6rem/1 Fraunces,Georgia,serif;color:var(--acc)}
+h2{font-size:clamp(1.4rem,4vw,1.8rem);line-height:1.2;margin-bottom:.6rem}
+section p,section li{margin-top:.55rem}
+section ol,section ul.l{padding-left:1.3rem}
+@media(max-width:560px){section.etapa{grid-template-columns:1fr}.n{font-size:1.9rem}}
+.ferr{margin-top:1rem;border:1px solid var(--line);border-left:5px solid var(--acc);background:var(--card);border-radius:.7rem;padding:.7rem 1rem}
+.ferr h3{font-size:1rem;font-weight:600}
+.ferr dl{margin-top:.3rem}
+.ferr dt{font-weight:600;margin-top:.5rem}
+.ferr dd{color:var(--mut);font-size:.95rem}
+.ferr.nenhuma{border-left-color:var(--line);color:var(--mut);font-size:.95rem}
+.ok{margin-top:.9rem;padding:.55rem .9rem;background:var(--accbg);border-radius:.6rem;font-size:.97rem}
+.ok b{color:var(--ok)}
+.cod{position:relative;margin-top:.8rem}
+pre{background:var(--code);color:var(--codeink);border-radius:.7rem;padding:2.3rem 1rem 1rem;overflow-x:auto;font:.84rem/1.5 ui-monospace,Consolas,Menlo,monospace;tab-size:4}
+.cod .copiar{position:absolute;top:.45rem;right:.5rem;font:600 .78rem "IBM Plex Sans",sans-serif;background:transparent;color:var(--codeink);border:1px solid #5b6b86;border-radius:.4rem;padding:.2rem .6rem;cursor:pointer}
+.cod .arq{position:absolute;top:.55rem;left:1rem;font-size:.78rem;color:#9fb0c7}
+code.i{font:.9em ui-monospace,Consolas,Menlo,monospace;background:var(--accbg);border-radius:.3rem;padding:0 .3rem}
+.feito{margin-top:1rem;display:flex;gap:.55rem;align-items:center;font-weight:500}
+.feito input{width:1.2rem;height:1.2rem;accent-color:var(--ok)}
+.aviso{margin-top:.9rem;border:1px solid #c58a00;background:rgba(197,138,0,.1);border-radius:.6rem;padding:.55rem .9rem;font-size:.95rem}
+table{width:100%;border-collapse:collapse;margin-top:.8rem;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--accbg)}
+.tw{overflow-x:auto}
+footer{padding:2rem 0;color:var(--mut);font-size:.92rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>Crie seu primeiro agente de IA com Java</h1>
+  <p class="sub">Um guia em português simples, do zero até o primeiro agente funcionando. Cada etapa mostra o que instalar, com o link oficial.</p>
+  <ul class="fatos"><li>11 etapas</li><li>Do zero, sem experiência com IA</li><li>Links oficiais em cada etapa</li></ul>
+</header>
+</div>
+
+<nav class="indice" aria-label="Etapas">
+  <div class="indice-in">
+    <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+    <p class="prog" id="prog">0 de 8 etapas práticas concluídas</p>
+    <div class="chips">
+      <a href="#e1">1</a><a href="#e2">2</a><a href="#e3">3</a><a href="#e4">4</a><a href="#e5">5</a><a href="#e6">6</a><a href="#e7">7</a><a href="#e8">8</a><a href="#e9">9</a><a href="#e10">10</a><a href="#e11">11</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="etapa" id="e1"><div class="n">1</div><div>
+  <h2>Entenda o que é um agente de IA</h2>
+  <p>Um modelo de IA comum só responde com texto. Um <b>agente</b> vai além: ele pode <b>usar ferramentas</b> (funções do seu programa) para fazer coisas, como calcular, consultar dados ou ver a data. O agente é um pequeno laço que se repete:</p>
+  <ol>
+    <li>Você faz uma pergunta e diz ao modelo quais ferramentas existem.</li>
+    <li>O modelo decide: responde direto, ou pede para usar uma ferramenta.</li>
+    <li>Seu programa executa a ferramenta e devolve o resultado ao modelo.</li>
+    <li>O modelo repete até ter a resposta final.</li>
+  </ol>
+  <p>No fim deste guia, você terá um agente em Java com duas ferramentas: uma calcula o total de uma compra, e a outra informa a data de hoje.</p>
+  <div class="ferr nenhuma">Ferramentas (outils): nenhuma nesta etapa.</div>
+</div></section>
+
+<section class="etapa" id="e2"><div class="n">2</div><div>
+  <h2>Instale o Java (JDK)</h2>
+  <p>O JDK é o kit que permite escrever e rodar programas em Java. Precisa ser a versão <b>17 ou mais nova</b>.</p>
+  <div class="ferr"><h3>Ferramentas (outils)</h3><dl>
+    <dt><a href="https://adoptium.net/temurin/releases/" target="_blank" rel="noopener">Eclipse Temurin JDK</a></dt>
+    <dd>O Java gratuito e mais usado. Baixe a versão LTS para o seu sistema e instale. No Windows, deixe marcadas as opções de PATH e JAVA_HOME.</dd>
+  </dl></div>
+  <p>Depois de instalar, feche e abra de novo o terminal (no Windows, o PowerShell) e rode:</p>
+  <div class="cod"><pre>java -version</pre></div>
+  <div class="ok"><b>Deu certo se</b> aparecer uma versão 17 ou maior. Se aparecer “não é reconhecido”, o Java não está no PATH: reinstale marcando essas opções.</div>
+  <label class="feito"><input type="checkbox" id="c2"> Concluí esta etapa</label>
+</div></section>
+
+<section class="etapa" id="e3"><div class="n">3</div><div>
+  <h2>Instale o Maven</h2>
+  <p>O Maven baixa as bibliotecas do projeto e roda o programa.</p>
+  <div class="ferr"><h3>Ferramentas (outils)</h3><dl>
+    <dt><a href="https://maven.apache.org/download.cgi" target="_blank" rel="noopener">Apache Maven</a></dt>
+    <dd>Baixe o “Binary zip archive”, extraia numa pasta simples (como <code class="i">C:\maven</code>) e adicione a pasta <code class="i">bin</code> ao PATH. O <a href="https://maven.apache.org/install.html" target="_blank" rel="noopener">guia oficial de instalação</a> mostra cada passo.</dd>
+  </dl></div>
+  <div class="cod"><pre>mvn -version</pre></div>
+  <div class="ok"><b>Deu certo se</b> aparecer “Apache Maven 3” e o seu Java logo abaixo.</div>
+  <label class="feito"><input type="checkbox" id="c3"> Concluí esta etapa</label>
+</div></section>
+
+<section class="etapa" id="e4"><div class="n">4</div><div>
+  <h2>Escolha um editor de código</h2>
+  <p>É onde você vai escrever o programa. Escolha <b>um</b> dos dois. O Git e o GitHub são opcionais, mas ajudam a guardar o seu trabalho.</p>
+  <div class="ferr"><h3>Ferramentas (outils)</h3><dl>
+    <dt><a href="https://code.visualstudio.com/download" target="_blank" rel="noopener">Visual Studio Code</a> + <a href="https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack" target="_blank" rel="noopener">Extension Pack for Java</a></dt>
+    <dd>Leve e gratuito. A extensão ensina o editor a entender Java.</dd>
+    <dt><a href="https://www.jetbrains.com/idea/download/" target="_blank" rel="noopener">IntelliJ IDEA</a></dt>
+    <dd>Editor feito para Java, com muitos recursos prontos.</dd>
+    <dt><a href="https://git-scm.com/downloads" target="_blank" rel="noopener">Git</a> e <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> (opcional)</dt>
+    <dd>Guardam o histórico do código e permitem publicá-lo.</dd>
+  </dl></div>
+  <div class="ok"><b>Deu certo se</b> o editor abre e você consegue abrir uma pasta de projeto.</div>
+  <label class="feito"><input type="checkbox" id="c4"> Concluí esta etapa</label>
+</div></section>
+
+<section class="etapa" id="e5"><div class="n">5</div><div>
+  <h2>Crie a chave de API do modelo</h2>
+  <p>O agente conversa com um modelo de IA pela internet. Para isso, você precisa de uma <b>chave de API</b>: uma senha que identifica a sua conta. Neste guia usamos a API da Anthropic.</p>
+  <div class="ferr"><h3>Ferramentas (outils)</h3><dl>
+    <dt><a href="https://console.anthropic.com" target="_blank" rel="noopener">Console da Anthropic</a></dt>
+    <dd>Crie a conta, adicione um pequeno crédito, configure um limite de gasto (se houver a opção) e crie uma chave em “API Keys”. Copie a chave na hora, porque ela costuma aparecer só uma vez.</dd>
+    <dt><a href="https://docs.claude.com" target="_blank" rel="noopener">Documentação oficial</a></dt>
+    <dd>Explica a API, os modelos disponíveis e os preços.</dd>
+  </dl></div>
+  <div class="aviso"><b>Cuidado:</b> a API é paga por uso. Nunca coloque a chave no código nem no GitHub. Se ela vazar, apague-a no console e crie outra.</div>
+  <p>Guarde a chave numa variável de ambiente. No PowerShell (vale só para aquela janela):</p>
+  <div class="cod"><pre>$env:ANTHROPIC_API_KEY = "COLE-SUA-CHAVE-AQUI"</pre></div>
+  <div class="ok"><b>Deu certo se</b> o comando <code class="i">echo $env:ANTHROPIC_API_KEY</code> mostra a sua chave.</div>
+  <label class="feito"><input type="checkbox" id="c5"> Concluí esta etapa</label>
+</div></section>
+
+<section class="etapa" id="e6"><div class="n">6</div><div>
+  <h2>Crie o projeto Java</h2>
+  <p>O Spring Initializr gera um projeto pronto, em segundos.</p>
+  <div class="ferr"><h3>Ferramentas (outils)</h3><dl>
+    <dt><a href="https://start.spring.io" target="_blank" rel="noopener">Spring Initializr</a></dt>
+    <dd>Site oficial que gera projetos Spring Boot. Veja a <a href="https://docs.spring.io/spring-boot/" target="_blank" rel="noopener">documentação do Spring Boot</a> para saber mais.</dd>
+  </dl></div>
+  <div class="tw"><table>
+    <tr><th>Campo</th><th>O que escolher</th></tr>
+    <tr><td>Project</td><td>Maven</td></tr>
+    <tr><td>Language</td><td>Java</td></tr>
+    <tr><td>Spring Boot</td><td>uma versão 3.5.x (sem a palavra SNAPSHOT)</td></tr>
+    <tr><td>Group</td><td><code class="i">com.amintech</code></td></tr>
+    <tr><td>Artifact</td><td><code class="i">agente</code></td></tr>
+    <tr><td>Packaging / Java</td><td>Jar / 17 (ou mais novo)</td></tr>
+    <tr><td>Dependencies</td><td>“Spring Web” (clique em Add Dependencies)</td></tr>
+  </table></div>
+  <p>Clique em <b>Generate</b>, extraia o arquivo .zip e abra a pasta no editor.</p>
+  <div class="ok"><b>Deu certo se</b> a pasta tem o arquivo <code class="i">pom.xml</code> e a pasta <code class="i">src</code>. Dentro da pasta, <code class="i">mvn test</code> deve terminar com BUILD SUCCESS.</div>
+  <label class="feito"><input type="checkbox" id="c6"> Concluí esta etapa</label>
+</div></section>
+
+<section class="etapa" id="e7"><div class="n">7</div><div>
+  <h2>Escreva o agente</h2>
+  <p>Crie o arquivo <code class="i">Agente.java</code> na mesma pasta da classe principal (a que tem <code class="i">main</code>). Ele faz três coisas: <b>descreve as ferramentas</b> ao modelo, <b>repete o laço</b> até haver uma resposta e <b>executa</b> as ferramentas pedidas.</p>
+  <div class="ferr nenhuma">Ferramentas (outils): nenhuma nova. O Jackson, que lê JSON, e o RestClient, que chama a API, já vêm com o Spring Web. Veja como funciona o <a href="https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">uso de ferramentas na API</a>.</div>
+  <div class="cod"><span class="arq">Agente.java</span><pre>package com.amintech.agente;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+
+import java.time.LocalDate;
+
+@Component
+public class Agente {
+
+    // As ferramentas que o modelo pode pedir (nome, descrição e dados de entrada)
+    private static final String FERRAMENTAS = """
+        [
+          {"name": "calcular_total",
+           "description": "Calcula o total de uma compra: preço x quantidade, com desconto em porcentagem.",
+           "input_schema": {"type": "object",
+             "properties": {"preco": {"type": "number"},
+                            "quantidade": {"type": "integer"},
+                            "desconto_percentual": {"type": "number"}},
+             "required": ["preco", "quantidade"]}},
+          {"name": "data_de_hoje",
+           "description": "Informa a data de hoje.",
+           "input_schema": {"type": "object", "properties": {}}}
+        ]
+        """;
+
+    private final ObjectMapper json = new ObjectMapper();
+    private final RestClient http;
+    private final String chave;
+    private final String modelo;
+
+    public Agente(RestClient.Builder builder,
+                  @Value("${ANTHROPIC_API_KEY:}") String chave,
+                  @Value("${LLM_MODEL:claude-haiku-5-5}") String modelo) {
+        this.http = builder.baseUrl("https://api.anthropic.com")
+                .defaultHeader("anthropic-version", "2023-06-01").build();
+        this.chave = chave;
+        this.modelo = modelo;
+    }
+
+    public String executar(String pergunta) throws Exception {
+        if (chave.isBlank()) {
+            return "Defina a variável de ambiente ANTHROPIC_API_KEY antes de rodar.";
+        }
+        ArrayNode mensagens = json.createArrayNode();
+        mensagens.addObject().put("role", "user").put("content", pergunta);
+        JsonNode ferramentas = json.readTree(FERRAMENTAS);
+
+        // O laço do agente: no máximo 5 passos, para não gastar sem controle
+        for (int passo = 1; passo &lt;= 5; passo++) {
+            ObjectNode corpo = json.createObjectNode();
+            corpo.put("model", modelo).put("max_tokens", 1000);
+            corpo.put("system", "Você é um assistente de compras. Use as ferramentas quando precisar calcular ou saber a data.");
+            corpo.set("tools", ferramentas);
+            corpo.set("messages", mensagens);
+
+            JsonNode resposta = http.post().uri("/v1/messages")
+                    .header("x-api-key", chave)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(corpo).retrieve().body(JsonNode.class);
+
+            // Guarda a resposta do modelo no histórico
+            mensagens.addObject().put("role", "assistant").set("content", resposta.path("content"));
+
+            // Se o modelo não pediu ferramenta, esta é a resposta final
+            if (!"tool_use".equals(resposta.path("stop_reason").asText())) {
+                return resposta.path("content").path(0).path("text").asText();
+            }
+
+            // Se pediu, executamos cada ferramenta e devolvemos o resultado
+            ArrayNode resultados = json.createArrayNode();
+            for (JsonNode bloco : resposta.path("content")) {
+                if (!"tool_use".equals(bloco.path("type").asText())) continue;
+                String nome = bloco.path("name").asText();
+                System.out.println("Passo " + passo + ": o modelo pediu a ferramenta " + nome + " " + bloco.path("input"));
+                ObjectNode resultado = resultados.addObject();
+                resultado.put("type", "tool_result");
+                resultado.put("tool_use_id", bloco.path("id").asText());
+                resultado.put("content", usarFerramenta(nome, bloco.path("input")));
+            }
+            mensagens.addObject().put("role", "user").set("content", resultados);
+        }
+        return "O agente passou do limite de 5 passos.";
+    }
+
+    // Aqui ficam as ferramentas de verdade: funções comuns do Java
+    private String usarFerramenta(String nome, JsonNode entrada) {
+        return switch (nome) {
+            case "calcular_total" -> {
+                double total = entrada.path("preco").asDouble() * entrada.path("quantidade").asInt();
+                total -= total * entrada.path("desconto_percentual").asDouble(0) / 100;
+                yield String.format("%.2f", total);
+            }
+            case "data_de_hoje" -> LocalDate.now().toString();
+            default -> "Ferramenta desconhecida: " + nome;
+        };
+    }
+}</pre></div>
+  <div class="ok"><b>Deu certo se</b> o editor não mostra erros em vermelho no arquivo. Para criar uma ferramenta nova, acrescente a descrição em <code class="i">FERRAMENTAS</code> e um <code class="i">case</code> em <code class="i">usarFerramenta</code>.</div>
+  <label class="feito"><input type="checkbox" id="c7"> Concluí esta etapa</label>
+</div></section>
+
+<section class="etapa" id="e8"><div class="n">8</div><div>
+  <h2>Ligue o agente ao programa</h2>
+  <p>Troque o conteúdo da classe principal (o arquivo que o Initializr criou, com <code class="i">main</code>) por este. O nome da classe precisa continuar igual ao do arquivo: se o seu é <code class="i">AgenteApplication.java</code>, mantenha o nome.</p>
+  <div class="ferr nenhuma">Ferramentas (outils): nenhuma nesta etapa.</div>
+  <div class="cod"><span class="arq">AgenteApplication.java</span><pre>package com.amintech.agente;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class AgenteApplication implements CommandLineRunner {
+
+    private final Agente agente;
+
+    public AgenteApplication(Agente agente) {
+        this.agente = agente;
+    }
+
+    public static void main(String[] args) {
+        SpringApplication.run(AgenteApplication.class, args);
+    }
+
+    @Override
+    public void run(String... args) throws Exception {
+        String pergunta = "Quanto custam 3 teclados de R$ 250,00 com 10% de desconto? E que dia é hoje?";
+        System.out.println("\nPergunta: " + pergunta + "\n");
+        System.out.println("Resposta do agente:\n" + agente.executar(pergunta));
+    }
+}</pre></div>
+  <p>Agora abra o arquivo <code class="i">src/main/resources/application.properties</code> e deixe só esta linha (ela faz o programa rodar uma vez e terminar, sem ligar um servidor web):</p>
+  <div class="cod"><span class="arq">application.properties</span><pre>spring.main.web-application-type=none</pre></div>
+  <div class="ok"><b>Deu certo se</b> os dois arquivos estão salvos e o <code class="i">package</code> da primeira linha é o mesmo em todos.</div>
+  <label class="feito"><input type="checkbox" id="c8"> Concluí esta etapa</label>
+</div></section>
+
+<section class="etapa" id="e9"><div class="n">9</div><div>
+  <h2>Rode o seu primeiro agente</h2>
+  <p>No terminal, dentro da pasta do projeto, na <b>mesma janela</b> em que você definiu a chave (etapa 5):</p>
+  <div class="cod"><pre>mvn spring-boot:run</pre></div>
+  <p>Na primeira vez, o Maven baixa as bibliotecas e demora um pouco. Quando o agente funciona, você vê algo assim (o texto exato muda, porque o modelo escreve a resposta):</p>
+  <div class="cod"><pre>Passo 1: o modelo pediu a ferramenta calcular_total {"preco":250,"quantidade":3,"desconto_percentual":10}
+Passo 1: o modelo pediu a ferramenta data_de_hoje {}
+
+Resposta do agente:
+Os 3 teclados custam R$ 675,00 com o desconto de 10%. Hoje é 2026-12-01.</pre></div>
+  <div class="ok"><b>Deu certo se</b> você vê as linhas “o modelo pediu a ferramenta”. Elas provam que o <b>modelo decidiu sozinho</b> usar as suas funções. A conta certa é 3 x 250 = 750, menos 10%, igual a 675,00.</div>
+  <p>Mude a pergunta na classe principal e rode de novo. Teste uma pergunta que não precisa de ferramenta, como “O que é Java?”, e veja que o agente responde direto.</p>
+  <label class="feito"><input type="checkbox" id="c9"> Concluí esta etapa</label>
+</div></section>
+
+<section class="etapa" id="e10"><div class="n">10</div><div>
+  <h2>Se algo der errado</h2>
+  <div class="tw"><table>
+    <tr><th>Problema</th><th>O que fazer</th></tr>
+    <tr><td><code class="i">java</code> ou <code class="i">mvn</code> “não é reconhecido”</td><td>Instalação fora do PATH, ou terminal aberto antes de instalar. Feche e abra um terminal novo; se persistir, refaça as etapas 2 ou 3.</td></tr>
+    <tr><td>“Defina a variável de ambiente…”</td><td>A chave não existe nesta janela. Defina de novo (etapa 5) na janela em que vai rodar.</td></tr>
+    <tr><td>Erro 401</td><td>Chave errada, incompleta ou apagada. Copie de novo, sem espaços.</td></tr>
+    <tr><td>Erro 404 falando de “model”</td><td>O nome do modelo não existe. Veja os nomes atuais na documentação e defina <code class="i">$env:LLM_MODEL = "nome-do-modelo"</code>.</td></tr>
+    <tr><td>Erro 400 ou 429</td><td>Pode ser falta de crédito ou limite de uso. A mensagem de erro explica; confira o saldo no console.</td></tr>
+    <tr><td>“cannot find symbol” ou “package does not exist”</td><td>O nome do arquivo precisa ser igual ao da classe, e a linha <code class="i">package</code> precisa bater com a pasta. Confira se não há espaço no nome do arquivo.</td></tr>
+    <tr><td>O programa não termina</td><td>Falta a linha do <code class="i">application.properties</code> (etapa 8). Pare com Ctrl + C.</td></tr>
+  </table></div>
+  <div class="ferr nenhuma">Ferramentas (outils): nenhuma nesta etapa.</div>
+</div></section>
+
+<section class="etapa" id="e11"><div class="n">11</div><div>
+  <h2>Próximos passos</h2>
+  <p>Você já tem o essencial: um laço, ferramentas e um modelo. Para evoluir:</p>
+  <ul class="l">
+    <li><b>Memória:</b> guarde as mensagens da conversa e reenvie em cada pergunta, para o agente lembrar do que foi dito.</li>
+    <li><b>Mais ferramentas:</b> ler um arquivo, consultar um banco de dados, chamar outra API. É sempre o mesmo padrão: descrever e executar.</li>
+    <li><b>Segurança:</b> deixe o agente fazer só o necessário, peça confirmação antes de ações perigosas (apagar, enviar, pagar) e mantenha o limite de passos.</li>
+    <li><b>Documentos próprios:</b> combine o agente com RAG, para ele responder com base nos seus textos.</li>
+  </ul>
+  <div class="ferr"><h3>Para aprender mais (links oficiais)</h3><dl>
+    <dt><a href="https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">Uso de ferramentas na API</a></dt><dd>Detalhes do que fizemos nas etapas 7 a 9.</dd>
+    <dt><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol (MCP)</a></dt><dd>Um padrão aberto para conectar agentes a ferramentas e dados.</dd>
+    <dt><a href="https://docs.spring.io/spring-ai/reference/" target="_blank" rel="noopener">Spring AI</a></dt><dd>Biblioteca do Spring que simplifica agentes e troca de provedores.</dd>
+    <dt><a href="https://docs.langchain4j.dev" target="_blank" rel="noopener">LangChain4j</a></dt><dd>Outra biblioteca Java para aplicações com IA.</dd>
+  </dl></div>
+</div></section>
+
+</main>
+
+<div class="wrap"><footer>Os nomes de botões e os preços dos sites oficiais mudam com o tempo. Em caso de dúvida, vale a documentação de cada ferramenta.</footer></div>
+
+<script>
+(function(){
+  var caixas=[].slice.call(document.querySelectorAll('.feito input'));
+  var salvo={};
+  try{salvo=JSON.parse(localStorage.getItem('guia-agente-java')||'{}')}catch(e){}
+  function atualizar(){
+    var n=caixas.filter(function(c){return c.checked}).length;
+    document.getElementById('barra').style.width=(100*n/caixas.length)+'%';
+    document.getElementById('prog').textContent=n+' de '+caixas.length+' etapas práticas concluídas';
+  }
+  caixas.forEach(function(c){
+    c.checked=!!salvo[c.id];
+    c.addEventListener('change',function(){
+      salvo[c.id]=c.checked;
+      try{localStorage.setItem('guia-agente-java',JSON.stringify(salvo))}catch(e){}
+      atualizar();
+    });
+  });
+  atualizar();
+  [].forEach.call(document.querySelectorAll('.cod'),function(box){
+    var pre=box.querySelector('pre'),b=document.createElement('button');
+    b.type='button';b.className='copiar';b.textContent='Copiar';
+    b.addEventListener('click',function(){
+      var fim=function(t){b.textContent=t;setTimeout(function(){b.textContent='Copiar'},1800)};
+      if(navigator.clipboard){navigator.clipboard.writeText(pre.innerText).then(function(){fim('Copiado')},function(){fim('Selecione e copie')})}
+      else{fim('Selecione e copie')}
+    });
+    box.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
